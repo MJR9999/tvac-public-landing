@@ -2479,6 +2479,82 @@ html, body { overflow-x: hidden; }
         box-shadow: 0 14px 38px rgba(0,0,0,0.19);
       }
 
+
+/* Assisted Assessment: primary commercial route, existing design language. */
+.assistedPrimary { min-height:44px; padding:12px 18px; font-weight:750; }
+[data-theme="light"] .btn.assistedPrimary { background:linear-gradient(90deg,var(--accent-2),var(--accent)); color:#082f49; }
+.assistedHint { margin:10px 0 0; color:var(--muted); }
+.assessmentOptions { margin-top:18px; align-items:stretch; }
+.assessmentOptions > div { display:flex; flex-direction:column; }
+.assessmentOptions .btnRow { margin-top:auto; padding-top:10px; }
+.assistedFeatured { border-color:rgba(57,191,208,.48); background:linear-gradient(135deg,rgba(57,191,208,.10),var(--panel)); }
+.assessmentPrice { font-size:26px; font-weight:750; margin:4px 0 12px; }
+.assessmentPrice span { font-size:12px; font-weight:400; color:var(--muted); }
+#assisted-pricing { scroll-margin-top:155px; }
+@media (min-width:981px) { .nav .brand { min-width:190px; } .nav .brandMark { width:175px; } }
+@media (max-width:560px) { .assistedPrimary { white-space:normal; } #assessment-options { scroll-margin-top:190px; } }
+
+/* Photographic hero: isolated from remaining page and readable in both themes. */
+#top { --text:#f4f8fc; --muted:#e3edf6; --muted-2:#c3d5e5; --accent:#43d5e4; --accent-2:#83e5ed; --border:rgba(255,255,255,.25); color:var(--text); background:#092239 url('tvac-hero-city.webp') center center / cover no-repeat; min-height: min(820px, calc(100svh - 90px)); display:flex; align-items:center; padding:64px 0 70px; }
+#top::before { height:100%; opacity:1; background:linear-gradient(90deg,rgba(3,23,42,.92) 0%,rgba(4,27,48,.79) 35%,rgba(5,30,51,.34) 73%,rgba(5,23,40,.28) 100%),linear-gradient(0deg,rgba(4,20,35,.48),transparent 65%); }
+#top .sectionInner { width:100%; max-width:1420px; }
+#top .grid2 {grid-template-columns:1.24fr .86fr;gap:clamp(24px,4vw,65px);}
+#top h1 {font-size:clamp(38px,3.55vw,58px);line-height:1.08;max-width:780px;margin-bottom:22px;}
+#top .heroCopy {max-width:700px;font-size:clamp(14px,1.04vw,16px);line-height:1.55;color:var(--muted);}
+#top .heroCopy p {margin:0 0 12px;}
+#top .eyebrow {color:var(--accent);}
+#top .miniBadges {gap:8px;margin:22px 0 0;}
+#top .miniBadge {background:rgba(171,217,243,.14);border-color:rgba(255,255,255,.16);color:#eaf5ff;padding:7px 12px;}
+#top .ctaRow {gap:9px;margin-top:27px;}
+#top .ctaRow .btn {padding:12px 15px;min-height:44px;background:rgba(8,28,47,.45);border:1px solid rgba(255,255,255,.65);color:#fff;font-size:13px;white-space:normal;}
+#top .ctaRow .assistedPrimary {background:#42d1df;color:#082436;border-color:#42d1df;}
+#top .assistedHint {color:#e3edf6;margin:13px 0 0;font-size:13px;}
+#top .snapshot {background:linear-gradient(145deg,rgba(21,62,91,.88),rgba(7,29,48,.93));border:1px solid rgba(167,217,241,.36);box-shadow:0 16px 55px rgba(0,0,0,.32);backdrop-filter:blur(12px);padding:24px;color:var(--text);}
+#top .bars {background:rgba(3,20,35,.38);border-color:rgba(255,255,255,.12);padding:15px;}
+#top .barRow {grid-template-columns:minmax(0,1.2fr) minmax(55px,1fr) 32px;gap:9px;color:#e3edf6;}
+#top .barTrack {background:rgba(255,255,255,.15);}
+#top .formula,#top .tagline {color:#c3d5e5;}
+#top .snapTop {gap:15px;align-items:flex-start;}
+#top .snapScore {gap:12px;}
+#top .snapScore b {color:#e6f4ff;}
+@media (max-width:980px){#top {min-height:0;padding:48px 0;} #top .grid2{grid-template-columns:1fr;gap:28px;} #top .snapshot{max-width:640px;} #top::before{background:linear-gradient(90deg,rgba(3,23,42,.90),rgba(3,23,42,.61));}}
+@media (max-width:560px){#top {padding:32px 0 40px;} #top h1{font-size:36px;} #top .heroCopy{font-size:15px;} #top .ctaRow{display:grid;grid-template-columns:1fr;} #top .snapshot{display:none!important;} #top .miniBadges{display:none!important;}}
+
+
+/* V3: compact snapshot, aligned with the top of the editorial column. */
+@media (min-width:981px) {
+  #top .grid2 { align-items:start; }
+  #top .snapshot { width:92%; max-width:440px; justify-self:end; align-self:start; margin-top:0; }
+}
+#top .snapshot { padding:18px; }
+#top .snapTop { gap:10px; margin-bottom:8px; align-items:center; }
+#top .snapTop .small { font-size:12px; line-height:1.45; }
+#top .snapScore { gap:9px; }
+#top .snapScore > div:first-child { font-size:29px !important; }
+#top .bars { padding:11px; margin-top:8px; }
+#top .bars > .small { font-size:12px; letter-spacing:1.5px !important; }
+#top .barRow { font-size:12px; margin:6px 0; gap:7px; grid-template-columns:minmax(0,1.3fr) minmax(45px,1fr) 24px; }
+#top .formula, #top .tagline { font-size:11.5px; line-height:1.5; }
+#top .tagline { margin-top:9px; }
+
+
+/* V4: align card to the headline, not the eyebrow; compact its footprint. */
+#top .snapshot { padding:14px; }
+#top .snapTop { gap:8px; margin-bottom:6px; }
+#top .snapTop .small { font-size:11px; line-height:1.35; }
+#top .snapScore { gap:7px; }
+#top .snapScore > div:first-child { font-size:25px !important; }
+#top .bars { padding:9px; margin-top:6px; }
+#top .bars > .small { font-size:11px; margin-bottom:5px !important; }
+#top .barRow { font-size:11px; margin:4px 0; gap:6px; grid-template-columns:minmax(0,1.35fr) minmax(38px,1fr) 18px; }
+#top .barTrack { height:6px; }
+#top .formula, #top .tagline { font-size:10.5px; line-height:1.4; }
+#top .formula { margin-top:7px; }
+#top .tagline { margin-top:7px; }
+@media (min-width:981px) {
+  #top .snapshot { width:80%; max-width:365px; margin-top:28.6px; }
+}
+
 </style>
   </head>
 
@@ -2489,13 +2565,14 @@ html, body { overflow-x: hidden; }
         <div class="navInner">
           <a class="brand brandHome" href="#top" aria-label="TVAC — return to top of page">
             <div class="brandLockup">
-              <img class="brandMark brandMarkDark" src="tvac-logo-dark-new.svg" alt="TVAC — Tokenization Value-Add Calculator" />
-              <img class="brandMark brandMarkLight" src="tvac-logo-light-new.svg" alt="" aria-hidden="true" />
+              <img class="brandMark brandMarkDark" src="tvac-logo-dark-new.svg" onerror="this.onerror=null;this.src='https://tvacai.com/tvac-logo-dark-new.svg'" alt="TVAC — Tokenization Value-Add Calculator" />
+              <img class="brandMark brandMarkLight" src="tvac-logo-light-new.svg" onerror="this.onerror=null;this.src='https://tvacai.com/tvac-logo-light-new.svg'" alt="" aria-hidden="true" />
             </div>
           </a>
 
           <div class="navLinks">
             <div class="navPrimary" aria-label="Primary navigation">
+              <a class="pill pillStrong" id="navAssisted" href="#assessment-options">Assisted Assessment</a>
               <a class="pill" href="#faq">FAQ</a>
               <a class="pill" data-nav="pricing" href="#pricing">Pricing</a>
               <a class="pill" href="#sample-assessments">Sample Reports</a>
@@ -2547,40 +2624,18 @@ html, body { overflow-x: hidden; }
               <span class="accent">structured verdict.</span>
             </h1>
 
-            <p class="lead">
-  Before tokenization, assess whether it creates genuine net added value — and under what conditions.
-  TVAC is an <b>independent, formula-first value-add assessment engine</b> that evaluates whether a specific tokenization design creates
-  <b>net added value</b> compared with conventional alternatives before you commit to legal structuring, platform selection, vendor engagement or implementation spend.
-  It is designed for both capital-raising and non-capital-raising cases — including funds, financial-institution use cases, asset-owner projects,
-  operational tokenization, custody, payment/cash-leg readiness, settlement and lifecycle structures.
-</p>
-
-            <p class="lead leadMobile">
-              TVAC is an independent, formula-first assessment that helps you decide whether tokenization actually creates added value — in minutes, not months.
-              You get a structured report that makes costs, risks, and value transparent before you spend time and money.
-            </p>
-
-            <ul class="mobileValueBullets" aria-label="What you get">
-              <li><b>Structured early assessment</b> — get a case-specific first view in minutes, before specialist work begins.</li>
-              <li><b>Avoid costly dead ends</b> — spot weak cases before legal, technical, and advisory spend.</li>
-              <li><b>Structured output</b> — a shareable report with explicit rationale and assumptions.</li>
-            </ul>
-
-            <div class="miniBadges" aria-label="Key report properties">
-  <span class="miniBadge">Independent by design</span>
-  <span class="miniBadge">Formula-first methodology</span>
-  <span class="miniBadge">Focused on tokenization value — not investment yield</span>
-  <span class="miniBadge">Capital-raise + non-capital-raise cases</span>
-  <span class="miniBadge">Settlement & cash-leg readiness</span>
-  <span class="miniBadge">Before platform selection</span>
-  <span class="miniBadge">Case-specific output</span>
-  <span class="miniBadge">Reports in 7 languages</span>
-</div>
-            
-            <div class="ctaRow">
-              <a class="btn btnPrimary" href="#sample-assessments">View Sample Reports →</a>
-              <a class="btn btnPrimary checkoutCta" href="#pricing">Order Deep Assessment →</a>
+            <div class="heroCopy">
+              <p>Before tokenization, assess whether it creates genuine net added value — and under what conditions.</p>
+              <p>TVAC is an <b>independent, formula-first value-add assessment engine</b> that compares tokenization designs with conventional alternatives before you commit to legal structuring, platform selection or implementation.</p>
+              <p>Designed for institutional investors, asset owners, fund managers and financial institutions across both capital-raising and operational tokenization cases.</p>
             </div>
+            <div class="miniBadges" aria-label="Key report properties"><span class="miniBadge">Independent by design</span><span class="miniBadge">Formula-first methodology</span><span class="miniBadge">Case-specific analysis</span></div>
+            <div class="ctaRow">
+              <a class="btn btnPrimary assistedPrimary" href="mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry">Request Assisted Assessment →</a>
+              <a class="btn" href="#pricing">Order Deep Assessment →</a>
+              <a class="btn" href="#sample-assessments">View Sample Reports →</a>
+            </div>
+            <p class="small assistedHint">Assisted or self-service. Introductory price: €495 excl. VAT.</p>
           </div>
 
           <div class="snapshot card" aria-label="Sample evaluation snapshot">
@@ -2591,9 +2646,9 @@ html, body { overflow-x: hidden; }
               </div>
 
               <div class="snapScore">
-                <div style="font-size: 34px; letter-spacing:-0.5px;">3.5</div>
+                <div style="font-size: 34px; letter-spacing:-0.5px;">+1</div>
                 <div class="small" style="margin-top:6px; color: var(--muted-2);"><b>Tokenization Value Verdict:</b> Conditional Go</div>
-                <div class="small" style="margin-top:6px; color: var(--muted-2);">Input completeness: 95%</div>
+
               </div>
             </div>
 
@@ -2602,32 +2657,32 @@ html, body { overflow-x: hidden; }
 
               <div class="barRow">
                 <div>New Opportunities</div>
-                <div class="barTrack"><div class="barFill" style="width:65%"></div></div>
-                <div style="text-align:right;">6.5</div>
+                <div class="barTrack"><div class="barFill" style="width:50%"></div></div>
+                <div style="text-align:right;">5</div>
               </div>
 
               <div class="barRow">
                 <div>Cost Savings</div>
                 <div class="barTrack"><div class="barFill" style="width:40%"></div></div>
-                <div style="text-align:right;">4.0</div>
+                <div style="text-align:right;">4</div>
               </div>
 
               <div class="barRow">
                 <div>Risk Reduction</div>
-                <div class="barTrack"><div class="barFill" style="width:45%"></div></div>
-                <div style="text-align:right;">4.5</div>
+                <div class="barTrack"><div class="barFill" style="width:30%"></div></div>
+                <div style="text-align:right;">3</div>
               </div>
 
               <div class="barRow">
                 <div>Tokenization Costs</div>
                 <div class="barTrack"><div class="barFill barFillNeg" style="width:60%"></div></div>
-                <div style="text-align:right;">6.0</div>
+                <div style="text-align:right;">6</div>
               </div>
 
               <div class="barRow">
                 <div>New Risks</div>
-                <div class="barTrack"><div class="barFill barFillNeg" style="width:55%"></div></div>
-                <div style="text-align:right;">5.5</div>
+                <div class="barTrack"><div class="barFill barFillNeg" style="width:50%"></div></div>
+                <div style="text-align:right;">5</div>
               </div>
 
               <div class="formula">
@@ -2678,6 +2733,28 @@ html, body { overflow-x: hidden; }
         </div>
       </div>
     </section>
+
+<section class="padMid" id="assessment-options">
+  <div class="container sectionInner"><div class="frameWrap">
+    <p class="eyebrow">Personal guidance. Independent analysis.</p>
+    <h2>Two ways to use TVAC</h2>
+    <p class="lead">Choose your preferred assessment route.</p>
+    <div class="grid4 assessmentOptions">
+      <div class="cardPlain cardPadLg assistedFeatured">
+        <h3>Assisted Assessment</h3>
+        <p class="small">Let Astoval help prepare your case and the standard TVAC inputs. You approve the inputs before we run the assessment.</p>
+        <p class="assessmentPrice">€495 <span>excl. VAT · introductory price</span></p>
+        <div class="btnRow"><a class="btn btnPrimary assistedPrimary" href="mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry">Request Assisted Assessment →</a><a class="btn" href="#assisted-pricing">Scope &amp; details →</a></div>
+      </div>
+      <div class="cardPlain cardPadLg">
+        <h3>Self-Service Assessment</h3>
+        <p class="small">Define your case yourself and receive a comprehensive TVAC Deep Assessment Report.</p>
+        <p class="assessmentPrice">€495 <span>excl. VAT · introductory price</span></p>
+        <div class="btnRow"><a class="btn" href="#pricing">Order Deep Assessment →</a></div>
+      </div>
+    </div>
+  </div></div>
+</section>
 
 <section class="band padMid" id="sample-assessments">
       <div class="container sectionInner">
@@ -2936,6 +3013,14 @@ html, body { overflow-x: hidden; }
           <b>Introductory launch pricing.</b> The prices below apply for a limited launch period and may be changed for future purchases.
         </p>
 
+                <div id="assisted-pricing" class="cardPlain cardPadLg assistedAssessmentOffer assistedFeatured" style="margin:16px 0;border-color:rgba(57,191,208,0.35);" aria-label="TVAC Assisted Assessment">
+  <p class="eyebrow" style="margin-bottom:8px;">TVAC Assisted Assessment</p>
+  <h3>Let Astoval prepare your assessment with you</h3>
+  <p class="small">Send up to three project documents (maximum 30 pages in total), notes or bullet points. Astoval prepares a draft project description and proposes the standard TVAC inputs. You review and approve all inputs before we run the assessment and deliver your PDF report.</p>
+  <p class="small"><b>Introductory price: €495 excl. VAT — the same as self-service. One consolidated revision round included.</b></p>
+  <p class="small">Please do not send confidential documents or personal data by email. Contact us first to agree on suitable handling.</p>
+  <div class="btnRow"><a class="btn btnPrimary" href="mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry">Request Assisted Assessment →</a></div>
+</div>
         <div class="grid3" style="align-items: stretch;">
           <div class="cardPlain cardPadLg">
             <p class="eyebrow" style="margin-bottom:10px;">One-off deep assessment report</p>
@@ -3049,14 +3134,7 @@ html, body { overflow-x: hidden; }
 </p>
           </div>
         </div>
-                <div class="cardPlain cardPadLg assistedAssessmentOffer" style="margin-top:16px;border-color:rgba(57,191,208,0.35);" aria-label="TVAC Assisted Assessment">
-  <p class="eyebrow" style="margin-bottom:8px;">TVAC Assisted Assessment</p>
-  <h3>Prefer a fully assisted assessment?</h3>
-  <p class="small">Send up to three project documents (maximum 30 pages in total), notes or bullet points. Astoval prepares a draft project description and proposes the standard TVAC inputs. You review and approve all inputs before we run the assessment and deliver your PDF report.</p>
-  <p class="small"><b>Introductory price: €495 excl. VAT — the same as self-service. One consolidated revision round included.</b></p>
-  <p class="small">Please do not send confidential documents or personal data by email. Contact us first to agree on suitable handling.</p>
-  <div class="btnRow"><a class="btn btnPrimary" href="mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry">Request Assisted Assessment →</a></div>
-</div>
+
                 <div class="cardPlain cardPadLg" style="margin-top:16px;">
           <h3>Trust & confidentiality</h3>
           <p class="small" style="margin-top:0;">
@@ -3800,7 +3878,10 @@ html, body { overflow-x: hidden; }
         const bullets = (items, className = "mutedList") =>
           `<ul class="${className}">${items.map((item) => `<li>${html(item)}</li>`).join("")}</ul>`;
 
+        const assessmentRoutes = {"en": ["Assisted Assessment", "Request Assisted Assessment →", "Two ways to use TVAC", "Personal guidance. Independent analysis.", "Let Astoval help prepare your case and the standard TVAC inputs. You approve the inputs before we run the assessment.", "Self-Service Assessment", "Define your case yourself and receive a comprehensive TVAC Deep Assessment Report.", "Prefer personal assistance? Both routes start at €495 excl. VAT (introductory price).", "Choose your preferred assessment route."], "de": ["Betreute Bewertung", "Betreute Bewertung anfragen →", "Zwei Wege, TVAC zu nutzen", "Persönliche Unterstützung. Unabhängige Analyse.", "Astoval hilft bei der Vorbereitung Ihres Falls und der TVAC-Eingaben. Sie genehmigen die Eingaben vor der Analyse.", "Bewertung im Selbstservice", "Definieren Sie Ihren Fall selbst und erhalten Sie einen umfassenden TVAC-Bericht.", "Persönliche Unterstützung gewünscht? Beide Varianten ab 495 € zzgl. MwSt. (Einführungspreis).", "Wählen Sie Ihren bevorzugten Bewertungsweg."], "da": ["Assisteret vurdering", "Anmod om assisteret vurdering →", "To måder at bruge TVAC på", "Personlig hjælp. Uafhængig analyse.", "Astoval hjælper med at udarbejde din case og TVAC-input. Du godkender input, før vi kører analysen.", "Selvbetjent vurdering", "Definér selv din case og modtag en omfattende TVAC Deep Assessment Report.", "Foretrækker du personlig hjælp? Begge muligheder fra €495 ekskl. moms (introduktionspris).", "Vælg den vurderingsform, der passer dig."], "fr": ["Évaluation accompagnée", "Demander une évaluation accompagnée →", "Deux façons d’utiliser TVAC", "Accompagnement personnel. Analyse indépendante.", "Astoval vous aide à préparer votre cas et les données TVAC. Vous validez les données avant l’analyse.", "Évaluation en libre-service", "Définissez votre cas et recevez un rapport TVAC complet.", "Vous préférez un accompagnement ? Les deux options commencent à 495 € HT (prix de lancement).", "Choisissez votre mode d’évaluation."], "es": ["Evaluación asistida", "Solicitar evaluación asistida →", "Dos formas de usar TVAC", "Asistencia personal. Análisis independiente.", "Astoval le ayuda a preparar su caso y los datos de TVAC. Usted aprueba los datos antes del análisis.", "Evaluación de autoservicio", "Defina su caso y reciba un informe TVAC completo.", "¿Prefiere asistencia personal? Ambas opciones desde 495 € sin IVA (precio introductorio).", "Elija su modalidad de evaluación."], "pt-BR": ["Avaliação assistida", "Solicitar avaliação assistida →", "Duas formas de usar o TVAC", "Assistência pessoal. Análise independente.", "A Astoval ajuda a preparar seu caso e os dados do TVAC. Você aprova os dados antes da análise.", "Avaliação de autosserviço", "Defina seu caso e receba um relatório TVAC completo.", "Prefere assistência pessoal? Ambas as opções a partir de €495 sem IVA (preço introdutório).", "Escolha sua modalidade de avaliação."], "zh-Hans": ["协助评估", "咨询协助评估 →", "使用 TVAC 的两种方式", "专人协助，独立分析。", "Astoval 协助准备您的案例和 TVAC 输入信息。您确认所有输入后，我们才进行分析。", "自助评估", "自行定义案例并获得完整的 TVAC 深度评估报告。", "希望获得专人协助？两种方式均为 495 欧元起（不含增值税，试行价格）。", "选择适合您的评估方式。"]};
         function navText(locale) {
+          const route = assessmentRoutes[Object.keys(TVAC_LOCALES).find(k => TVAC_LOCALES[k] === locale)] || assessmentRoutes.en;
+          document.getElementById("navAssisted").textContent = route[0];
           const n = locale.nav;
           document.querySelectorAll("[data-nav]").forEach((el) => {
             const key = el.getAttribute("data-nav");
@@ -3924,9 +4005,8 @@ html, body { overflow-x: hidden; }
                   <div class="small">${html(c.scoreLabel)}</div>
                 </div>
                 <div class="snapScore">
-                  <div style="font-size:34px; letter-spacing:-0.5px;">3.5</div>
+                  <div style="font-size:34px; letter-spacing:-0.5px;">+1</div>
                   <div class="small" style="margin-top:6px; color:var(--muted-2);"><b>${html(c.verdictLabel)}</b> ${html(c.verdict)}</div>
-                  <div class="small" style="margin-top:6px; color:var(--muted-2);">${html(c.completeness)}</div>
                 </div>
               </div>
 
@@ -3935,28 +4015,28 @@ html, body { overflow-x: hidden; }
 
                 <div class="barRow">
                   <div>${html(c.no)}</div>
-                  <div class="barTrack"><div class="barFill" style="width:65%"></div></div>
-                  <div style="text-align:right;">6.5</div>
+                  <div class="barTrack"><div class="barFill" style="width:50%"></div></div>
+                  <div style="text-align:right;">5</div>
                 </div>
                 <div class="barRow">
                   <div>${html(c.cs)}</div>
                   <div class="barTrack"><div class="barFill" style="width:40%"></div></div>
-                  <div style="text-align:right;">4.0</div>
+                  <div style="text-align:right;">4</div>
                 </div>
                 <div class="barRow">
                   <div>${html(c.rr)}</div>
-                  <div class="barTrack"><div class="barFill" style="width:45%"></div></div>
-                  <div style="text-align:right;">4.5</div>
+                  <div class="barTrack"><div class="barFill" style="width:30%"></div></div>
+                  <div style="text-align:right;">3</div>
                 </div>
                 <div class="barRow">
                   <div>${html(c.tc)}</div>
                   <div class="barTrack"><div class="barFill barFillNeg" style="width:60%"></div></div>
-                  <div style="text-align:right;">6.0</div>
+                  <div style="text-align:right;">6</div>
                 </div>
                 <div class="barRow">
                   <div>${html(c.nr)}</div>
-                  <div class="barTrack"><div class="barFill barFillNeg" style="width:55%"></div></div>
-                  <div style="text-align:right;">5.5</div>
+                  <div class="barTrack"><div class="barFill barFillNeg" style="width:50%"></div></div>
+                  <div style="text-align:right;">5</div>
                 </div>
 
                 <div class="formula">${html(c.formula)}</div>
@@ -3987,7 +4067,7 @@ html, body { overflow-x: hidden; }
           const offers = {'en': ['Prefer a fully assisted assessment?', 'Send up to three project documents (maximum 30 pages in total), notes or bullet points. Astoval prepares a draft project description and proposes the standard TVAC inputs. You review and approve all inputs before we run the assessment and deliver your PDF report.', 'Introductory price: €495 excl. VAT — the same as self-service. One consolidated revision round included.', 'Please do not send confidential documents or personal data by email. Contact us first to agree on suitable handling.', 'Request Assisted Assessment →'], 'de': ['Sie bevorzugen eine betreute Bewertung?', 'Senden Sie bis zu drei Projektdokumente (insgesamt maximal 30 Seiten), Notizen oder Stichpunkte. Astoval erstellt einen Entwurf der Projektbeschreibung und schlägt die standardisierten TVAC-Eingaben vor. Sie prüfen und genehmigen alle Eingaben, bevor wir die Bewertung durchführen und den PDF-Bericht liefern.', 'Einführungspreis: 495 € zzgl. MwSt. – wie bei der Selbstbedienung. Eine gebündelte Korrekturrunde ist enthalten.', 'Bitte senden Sie keine vertraulichen Dokumente oder personenbezogenen Daten per E-Mail. Kontaktieren Sie uns zuerst, um eine geeignete Übermittlung zu vereinbaren.', 'Betreute Bewertung anfragen →'], 'fr': ['Vous préférez une évaluation accompagnée ?', 'Envoyez jusqu’à trois documents de projet (30 pages au total au maximum), des notes ou des points clés. Astoval prépare une description du projet et propose les réponses aux champs standards de TVAC. Vous examinez et approuvez toutes les données avant l’analyse et la livraison du rapport PDF.', 'Prix de lancement : 495 € HT, identique au libre-service. Un cycle de corrections groupées est inclus.', 'N’envoyez pas de documents confidentiels ni de données personnelles par e-mail. Contactez-nous d’abord pour convenir d’un mode de transmission adapté.', 'Demander une évaluation accompagnée →'], 'es': ['¿Prefiere una evaluación asistida?', 'Envíe hasta tres documentos del proyecto (máximo 30 páginas en total), notas o puntos clave. Astoval preparará un borrador de la descripción del proyecto y propondrá las respuestas a los campos estándar de TVAC. Usted revisará y aprobará todos los datos antes de realizar el análisis y entregar el informe PDF.', 'Precio introductorio: 495 € sin IVA, igual que el autoservicio. Se incluye una ronda de correcciones consolidadas.', 'No envíe documentos confidenciales ni datos personales por correo electrónico. Contáctenos primero para acordar un método de envío adecuado.', 'Solicitar evaluación asistida →'], 'zh-Hans': ['希望由我们协助完成评估？', '您可以提供最多三份项目文件（总计不超过30页）、笔记或要点。Astoval 将准备项目描述草稿和 TVAC 标准输入建议。您审核并批准全部输入后，我们才会运行评估并交付 PDF 报告。', '试行价格：495 欧元（不含增值税），与自助服务相同。包含一轮集中修改。', '请勿直接通过电子邮件发送机密文件或个人数据。请先联系我们商定适当的传输方式。', '咨询协助评估 →'], 'pt-BR': ['Prefere uma avaliação com assistência?', 'Envie até três documentos do projeto (no máximo 30 páginas no total), anotações ou tópicos. A Astoval preparará uma descrição preliminar do projeto e sugerirá as respostas aos campos padrão do TVAC. Você revisará e aprovará todos os dados antes da avaliação e da entrega do relatório em PDF.', 'Preço introdutório: €495 sem IVA, o mesmo do autosserviço. Inclui uma rodada consolidada de revisão.', 'Não envie documentos confidenciais nem dados pessoais por e-mail. Entre em contato primeiro para combinar uma forma adequada de envio.', 'Solicitar avaliação assistida →'], 'da': ['Foretrækker du en assisteret vurdering?', 'Send op til tre projektdokumenter (højst 30 sider i alt), noter eller stikord. Astoval udarbejder et udkast til projektbeskrivelse og foreslår svar på TVAC’s faste inputspørgsmål. Du gennemgår og godkender alle input, før vi kører analysen og leverer PDF-rapporten.', 'Introduktionspris: €495 ekskl. moms – samme pris som selvbetjening. Én samlet korrekturrunde er inkluderet.', 'Send ikke fortrolige dokumenter eller personoplysninger via e-mail. Kontakt os først for at aftale en passende overførselsmetode.', 'Forespørg om assisteret vurdering →']};
           const [heading, description, price, caution, button] = offers[lang] || offers.en;
           const email = "mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry";
-          return `<div class="cardPlain cardPadLg assistedAssessmentOffer" style="margin-top:16px;border-color:rgba(57,191,208,0.35);" aria-label="TVAC Assisted Assessment">
+          return `<div id="assisted-pricing" class="cardPlain cardPadLg assistedAssessmentOffer assistedFeatured" style="margin:16px 0;border-color:rgba(57,191,208,0.35);" aria-label="TVAC Assisted Assessment">
             <p class="eyebrow" style="margin-bottom:8px;">TVAC Assisted Assessment</p>
             <h3>${html(heading)}</h3><p class="small">${html(description)}</p>
             <p class="small"><b>${html(price)}</b></p><p class="small">${html(caution)}</p>
@@ -3995,8 +4075,11 @@ html, body { overflow-x: hidden; }
           </div>`;
         }
 
+        const photoHeroCopy = {"en": ["Before tokenization, assess whether it creates genuine net added value — and under what conditions.", "TVAC is an independent, formula-first value-add assessment engine that compares tokenization designs with conventional alternatives before you commit to legal structuring, platform selection or implementation.", "Designed for institutional investors, asset owners, fund managers and financial institutions across both capital-raising and operational tokenization cases.", "Independent by design", "Formula-first methodology", "Case-specific analysis", "Assisted or self-service. Introductory price: €495 excl. VAT."], "da": ["Vurdér før tokenisering, om den skaber reel nettomerværdi — og under hvilke betingelser.", "TVAC er et uafhængigt, formelbaseret vurderingsværktøj, der sammenligner tokeniseringsdesign med konventionelle alternativer, før du investerer i juridisk strukturering, platformvalg eller implementering.", "Til institutionelle investorer, aktivejere, kapitalforvaltere og finansielle institutioner — både kapitalrejsning og operationel tokenisering.", "Uafhængig", "Formelbaseret metode", "Casespecifik analyse", "Assisteret eller selvbetjent. Introduktionspris: €495 ekskl. moms."], "de": ["Prüfen Sie vor der Tokenisierung, ob sie echten Netto-Mehrwert schafft — und unter welchen Bedingungen.", "TVAC ist ein unabhängiges, formelbasiertes Bewertungsinstrument, das Tokenisierungsmodelle mit konventionellen Alternativen vergleicht, bevor Sie in rechtliche Strukturierung, Plattformwahl oder Umsetzung investieren.", "Für institutionelle Anleger, Vermögenseigentümer, Fondsmanager und Finanzinstitute — zur Kapitalbeschaffung und operativen Tokenisierung.", "Unabhängig", "Formelbasierte Methodik", "Fallspezifische Analyse", "Betreut oder im Selbstservice. Einführungspreis: 495 € zzgl. MwSt."], "fr": ["Avant de tokeniser, évaluez si la tokenisation crée une valeur ajoutée nette réelle — et à quelles conditions.", "TVAC est un outil d’évaluation indépendant, fondé sur une formule, qui compare les modèles de tokenisation aux alternatives conventionnelles avant tout engagement juridique, choix de plateforme ou mise en œuvre.", "Pour les investisseurs institutionnels, détenteurs d’actifs, gestionnaires de fonds et institutions financières, pour la levée de capitaux et la tokenisation opérationnelle.", "Indépendant", "Méthode fondée sur une formule", "Analyse spécifique au cas", "Avec accompagnement ou en libre-service. Prix de lancement : 495 € HT."], "es": ["Antes de tokenizar, evalúe si la tokenización crea valor añadido neto real y en qué condiciones.", "TVAC es una herramienta de evaluación independiente basada en una fórmula que compara diseños de tokenización con alternativas convencionales antes de invertir en estructuración jurídica, selección de plataforma o implementación.", "Para inversores institucionales, propietarios de activos, gestores de fondos e instituciones financieras, tanto en captación de capital como en tokenización operativa.", "Independiente", "Metodología basada en fórmula", "Análisis específico del caso", "Asistida o autoservicio. Precio introductorio: 495 € sin IVA."], "pt-BR": ["Antes de tokenizar, avalie se a tokenização gera valor agregado líquido real — e em quais condições.", "O TVAC é uma ferramenta independente de avaliação baseada em fórmula que compara modelos de tokenização com alternativas convencionais antes de investir em estruturação jurídica, seleção de plataforma ou implementação.", "Para investidores institucionais, proprietários de ativos, gestores de fundos e instituições financeiras, tanto em captação de capital quanto em tokenização operacional.", "Independente", "Metodologia baseada em fórmula", "Análise específica do caso", "Assistida ou autosserviço. Preço introdutório: €495 sem IVA."], "zh-Hans": ["在代币化之前，评估它能否创造真正的净附加价值，以及需要满足哪些条件。", "TVAC 是独立的、以公式为基础的价值评估工具，在您投入法律架构设计、平台选择或实施之前，将代币化方案与传统替代方案进行比较。", "适用于机构投资者、资产所有者、基金管理人和金融机构，涵盖融资及运营型代币化场景。", "独立设计", "公式驱动的方法", "针对具体案例的分析", "协助评估或自助评估。试行价格：495 欧元（不含增值税）。"]};
         function buildLocalizedPage(l, lang) {
+          const hc = photoHeroCopy[lang] || photoHeroCopy.en;
           const isChinese = lang === "zh-Hans";
+          const route = assessmentRoutes[lang] || assessmentRoutes.en;
           const sampleReportsCta = ({
             de: "Beispielberichte ansehen →",
             fr: "Voir les rapports exemples →",
@@ -4028,12 +4111,14 @@ html, body { overflow-x: hidden; }
                   <div>
                     <p class="eyebrow">${html(l.hero_eyebrow)}</p>
                     <h1>${html(l.hero_title)}</h1>
-                    <p class="lead">${html(l.hero_lead)}</p>
-                    ${bullets(l.hero_bullets, "mutedList")}
+                    <div class="heroCopy">${hc.slice(0,3).map(t=>`<p>${html(t)}</p>`).join("")}</div>
+                    <div class="miniBadges">${hc.slice(3,6).map(t=>`<span class="miniBadge">${html(t)}</span>`).join("")}</div>
                     <div class="ctaRow">
-                      <a class="btn btnPrimary" href="#sample-assessments">${html(sampleReportsCta)}</a>
-                      <a class="btn btnPrimary checkoutCta" href="#pricing">${html(l.cta_order)}</a>
+                      <a class="btn btnPrimary assistedPrimary" href="mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry">${html(route[1])}</a>
+                      <a class="btn" href="#pricing">${html(l.cta_order)}</a>
+                      <a class="btn" href="#sample-assessments">${html(sampleReportsCta)}</a>
                     </div>
+                    <p class="small assistedHint">${html(hc[6])}</p>
                   </div>
                   ${buildLocalizedHeroSnapshot(lang)}
                 </div>
@@ -4049,6 +4134,13 @@ html, body { overflow-x: hidden; }
               </div></div>
             </section>
 
+            <section class="padMid" id="assessment-options"><div class="container sectionInner"><div class="frameWrap">
+              <p class="eyebrow">${html(route[3])}</p><h2>${html(route[2])}</h2><p class="lead">${html(route[8])}</p>
+              <div class="grid4 assessmentOptions">
+                <div class="cardPlain cardPadLg assistedFeatured"><h3>${html(route[0])}</h3><p class="small">${html(route[4])}</p><div class="btnRow"><a class="btn btnPrimary assistedPrimary" href="mailto:support@tvacai.com?subject=TVAC%20Assisted%20Assessment%20enquiry">${html(route[1])}</a></div></div>
+                <div class="cardPlain cardPadLg"><h3>${html(route[5])}</h3><p class="small">${html(route[6])}</p><div class="btnRow"><a class="btn" href="#pricing">${html(l.cta_order)}</a></div></div>
+              </div><p class="small assistedHint">${html(route[7])}</p>
+            </div></div></section>
             ${buildLocalizedSampleReports(lang)}
 
             <section class="padTight" id="model">
@@ -4098,8 +4190,8 @@ html, body { overflow-x: hidden; }
                 <h2>${html(l.pricing_h2)}</h2>
                 <p class="lead">${html(l.pricing_lead)}</p>
                 <p class="small">${html(l.pricing_note)}</p>
-                <div class="grid3" style="margin-top:16px;">${pricingCards}</div>
                 ${assistedOfferLocalized(lang)}
+                <div class="grid3" style="margin-top:16px;">${pricingCards}</div>
                 <div class="enterpriseStatus">${html(l.pricing_detail)}</div>
               </div></div>
             </section>
@@ -4310,3 +4402,7 @@ html, body { overflow-x: hidden; }
 </html>
 
 
+
+
+
+Svaret er færdigt
