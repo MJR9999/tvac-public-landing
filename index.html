@@ -2495,8 +2495,22 @@ html, body { overflow-x: hidden; }
 @media (max-width:560px) { .assistedPrimary { white-space:normal; } #assessment-options { scroll-margin-top:190px; } }
 
 /* Photographic hero: isolated from remaining page and readable in both themes. */
-#top { --text:#f4f8fc; --muted:#e3edf6; --muted-2:#c3d5e5; --accent:#43d5e4; --accent-2:#83e5ed; --border:rgba(255,255,255,.25); color:var(--text); background:#092239 url('tvac-hero-city.webp') center center / cover no-repeat; min-height: min(820px, calc(100svh - 90px)); display:flex; align-items:center; padding:64px 0 70px; }
-#top::before { height:100%; opacity:1; background:linear-gradient(90deg,rgba(3,23,42,.92) 0%,rgba(4,27,48,.79) 35%,rgba(5,30,51,.34) 73%,rgba(5,23,40,.28) 100%),linear-gradient(0deg,rgba(4,20,35,.48),transparent 65%); }
+#top { --text:#f4f8fc; --muted:#e3edf6; --muted-2:#c3d5e5; --accent:#43d5e4; --accent-2:#83e5ed; --border:rgba(255,255,255,.25); color:var(--text); background:#031637; isolation:isolate; min-height: min(820px, calc(100svh - 90px)); display:flex; align-items:center; padding:64px 0 70px; }
+/* Keep the harbour uncropped on wide screens. Fade the sky into the solid header colour. */
+#top::after {
+  content:""; position:absolute; inset:auto 0 0; height:min(100%, max(36.377vw, 58%));
+  background:url("tvac-hongkong.webp") 58% bottom / cover no-repeat;
+  mask-image:linear-gradient(transparent,black 21%);
+  pointer-events:none; z-index:-1;
+}
+#top::before {
+  height:100%; opacity:1; z-index:0;
+  background:linear-gradient(90deg,rgba(2,20,43,.52),rgba(2,22,44,.84) 19%,rgba(2,22,44,.76) 44%,rgba(2,22,44,.60) 52%,rgba(3,19,41,.08) 62%,rgba(3,19,41,.05)),
+             linear-gradient(0deg,rgba(1,14,32,.42),transparent 30%);
+}
+@media(min-width:981px) and (max-width:1450px){
+  #top::before { background:linear-gradient(90deg,#021531e8,#021931c9 46%,#021931a8 54%,#02193112 64%),linear-gradient(0deg,#020e2466,transparent 30%); }
+}
 #top .sectionInner { width:100%; max-width:1420px; }
 #top .grid2 {grid-template-columns:1.24fr .86fr;gap:clamp(24px,4vw,65px);}
 #top h1 {font-size:clamp(38px,3.55vw,58px);line-height:1.08;max-width:780px;margin-bottom:22px;}
@@ -2517,7 +2531,9 @@ html, body { overflow-x: hidden; }
 #top .snapTop {gap:15px;align-items:flex-start;}
 #top .snapScore {gap:12px;}
 #top .snapScore b {color:#e6f4ff;}
-@media (max-width:980px){#top {min-height:0;padding:48px 0;} #top .grid2{grid-template-columns:1fr;gap:28px;} #top .snapshot{max-width:640px;} #top::before{background:linear-gradient(90deg,rgba(3,23,42,.90),rgba(3,23,42,.61));}}
+@media (max-width:980px){#top {min-height:0;padding:48px 0;} #top .grid2{grid-template-columns:1fr;gap:28px;} #top .snapshot{max-width:640px;} #top::after{height:min(100%, max(460px,65vw));background-position:49% bottom;}
+#top::before{background:linear-gradient(180deg,#03163160,#02152dbf 48%,#02152d75 83%,#02152d40);}
+}
 @media (max-width:560px){#top {padding:32px 0 40px;} #top h1{font-size:36px;} #top .heroCopy{font-size:15px;} #top .ctaRow{display:grid;grid-template-columns:1fr;} #top .snapshot{display:none!important;} #top .miniBadges{display:none!important;}}
 
 
@@ -2556,7 +2572,26 @@ html, body { overflow-x: hidden; }
 }
 
 </style>
-  </head>
+  <style>
+/* Move the photograph independently of the overlay and interactive content. */
+@keyframes harbourDrift {
+  from {transform:translateX(1.46%) scale(1.034)}
+  to   {transform:translateX(-2.2%) scale(1.069)}
+}
+#top::after {transform-origin:50% 86%;animation:harbourDrift 32s ease-in-out -10s infinite alternate}
+#top.hkPaused::after {animation-play-state:paused}
+#top .hkPlayback {position:absolute;bottom:12px;right:16px;z-index:3;width:36px;height:36px;padding:0;display:grid;place-items:center;cursor:pointer;background:#031629bd;color:white;border:1px solid #ffffff69;border-radius:50%}
+#top .hkPlayback:hover {background:#0b364d}
+#top .hkPlayback:focus-visible {outline:3px solid #43d5e4;outline-offset:3px}
+#top .hkPlayback::before {content:"";box-sizing:content-box;width:4px;height:12px;border:solid currentColor;border-width:0 3px}
+#top.hkPaused .hkPlayback::before {width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor;margin-left:3px}
+@media(max-width:980px){#top .hkPlayback{bottom:4px;right:7px;width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce),print{
+ #top::after {animation:none!important}
+ #top .hkPlayback {display:none}
+}
+</style>
+<style id="noSnapshot">#top .snapshot{display:none!important}</style></head>
 
   <body>
     <!-- ---------- NAV ---------- -->
@@ -2627,7 +2662,7 @@ html, body { overflow-x: hidden; }
             <div class="heroCopy">
               <p>Before tokenization, assess whether it creates genuine net added value — and under what conditions.</p>
               <p>TVAC is an <b>independent, formula-first value-add assessment engine</b> that compares tokenization designs with conventional alternatives before you commit to legal structuring, platform selection or implementation.</p>
-              <p>Designed for institutional investors, asset owners, fund managers and financial institutions across both capital-raising and operational tokenization cases.</p>
+              <p>Designed for institutional investors, asset owners, fund managers, financial institutions and professional advisers, including law firms and consultancies, across both capital-raising and operational tokenization cases.</p>
             </div>
             <div class="miniBadges" aria-label="Key report properties"><span class="miniBadge">Independent by design</span><span class="miniBadge">Formula-first methodology</span><span class="miniBadge">Case-specific analysis</span></div>
             <div class="ctaRow">
@@ -2635,7 +2670,7 @@ html, body { overflow-x: hidden; }
               <a class="btn" href="#pricing">Order Deep Assessment →</a>
               <a class="btn" href="#sample-assessments">View Sample Reports →</a>
             </div>
-            <p class="small assistedHint">Assisted or self-service. Introductory price: €495 excl. VAT.</p>
+            
           </div>
 
           <div class="snapshot card" aria-label="Sample evaluation snapshot">
@@ -4075,7 +4110,7 @@ html, body { overflow-x: hidden; }
           </div>`;
         }
 
-        const photoHeroCopy = {"en": ["Before tokenization, assess whether it creates genuine net added value — and under what conditions.", "TVAC is an independent, formula-first value-add assessment engine that compares tokenization designs with conventional alternatives before you commit to legal structuring, platform selection or implementation.", "Designed for institutional investors, asset owners, fund managers and financial institutions across both capital-raising and operational tokenization cases.", "Independent by design", "Formula-first methodology", "Case-specific analysis", "Assisted or self-service. Introductory price: €495 excl. VAT."], "da": ["Vurdér før tokenisering, om den skaber reel nettomerværdi — og under hvilke betingelser.", "TVAC er et uafhængigt, formelbaseret vurderingsværktøj, der sammenligner tokeniseringsdesign med konventionelle alternativer, før du investerer i juridisk strukturering, platformvalg eller implementering.", "Til institutionelle investorer, aktivejere, kapitalforvaltere og finansielle institutioner — både kapitalrejsning og operationel tokenisering.", "Uafhængig", "Formelbaseret metode", "Casespecifik analyse", "Assisteret eller selvbetjent. Introduktionspris: €495 ekskl. moms."], "de": ["Prüfen Sie vor der Tokenisierung, ob sie echten Netto-Mehrwert schafft — und unter welchen Bedingungen.", "TVAC ist ein unabhängiges, formelbasiertes Bewertungsinstrument, das Tokenisierungsmodelle mit konventionellen Alternativen vergleicht, bevor Sie in rechtliche Strukturierung, Plattformwahl oder Umsetzung investieren.", "Für institutionelle Anleger, Vermögenseigentümer, Fondsmanager und Finanzinstitute — zur Kapitalbeschaffung und operativen Tokenisierung.", "Unabhängig", "Formelbasierte Methodik", "Fallspezifische Analyse", "Betreut oder im Selbstservice. Einführungspreis: 495 € zzgl. MwSt."], "fr": ["Avant de tokeniser, évaluez si la tokenisation crée une valeur ajoutée nette réelle — et à quelles conditions.", "TVAC est un outil d’évaluation indépendant, fondé sur une formule, qui compare les modèles de tokenisation aux alternatives conventionnelles avant tout engagement juridique, choix de plateforme ou mise en œuvre.", "Pour les investisseurs institutionnels, détenteurs d’actifs, gestionnaires de fonds et institutions financières, pour la levée de capitaux et la tokenisation opérationnelle.", "Indépendant", "Méthode fondée sur une formule", "Analyse spécifique au cas", "Avec accompagnement ou en libre-service. Prix de lancement : 495 € HT."], "es": ["Antes de tokenizar, evalúe si la tokenización crea valor añadido neto real y en qué condiciones.", "TVAC es una herramienta de evaluación independiente basada en una fórmula que compara diseños de tokenización con alternativas convencionales antes de invertir en estructuración jurídica, selección de plataforma o implementación.", "Para inversores institucionales, propietarios de activos, gestores de fondos e instituciones financieras, tanto en captación de capital como en tokenización operativa.", "Independiente", "Metodología basada en fórmula", "Análisis específico del caso", "Asistida o autoservicio. Precio introductorio: 495 € sin IVA."], "pt-BR": ["Antes de tokenizar, avalie se a tokenização gera valor agregado líquido real — e em quais condições.", "O TVAC é uma ferramenta independente de avaliação baseada em fórmula que compara modelos de tokenização com alternativas convencionais antes de investir em estruturação jurídica, seleção de plataforma ou implementação.", "Para investidores institucionais, proprietários de ativos, gestores de fundos e instituições financeiras, tanto em captação de capital quanto em tokenização operacional.", "Independente", "Metodologia baseada em fórmula", "Análise específica do caso", "Assistida ou autosserviço. Preço introdutório: €495 sem IVA."], "zh-Hans": ["在代币化之前，评估它能否创造真正的净附加价值，以及需要满足哪些条件。", "TVAC 是独立的、以公式为基础的价值评估工具，在您投入法律架构设计、平台选择或实施之前，将代币化方案与传统替代方案进行比较。", "适用于机构投资者、资产所有者、基金管理人和金融机构，涵盖融资及运营型代币化场景。", "独立设计", "公式驱动的方法", "针对具体案例的分析", "协助评估或自助评估。试行价格：495 欧元（不含增值税）。"]};
+        const photoHeroCopy = {"en": ["Before tokenization, assess whether it creates genuine net added value — and under what conditions.", "TVAC is an independent, formula-first value-add assessment engine that compares tokenization designs with conventional alternatives before you commit to legal structuring, platform selection or implementation.", "Designed for institutional investors, asset owners, fund managers, financial institutions and professional advisers, including law firms and consultancies, across both capital-raising and operational tokenization cases.", "Independent by design", "Formula-first methodology", "Case-specific analysis"], "da": ["Vurdér før tokenisering, om den skaber reel nettomerværdi — og under hvilke betingelser.", "TVAC er et uafhængigt, formelbaseret vurderingsværktøj, der sammenligner tokeniseringsdesign med konventionelle alternativer, før du investerer i juridisk strukturering, platformvalg eller implementering.", "Til institutionelle investorer, aktivejere, kapitalforvaltere og finansielle institutioner — både kapitalrejsning og operationel tokenisering.", "Uafhængig", "Formelbaseret metode", "Casespecifik analyse"], "de": ["Prüfen Sie vor der Tokenisierung, ob sie echten Netto-Mehrwert schafft — und unter welchen Bedingungen.", "TVAC ist ein unabhängiges, formelbasiertes Bewertungsinstrument, das Tokenisierungsmodelle mit konventionellen Alternativen vergleicht, bevor Sie in rechtliche Strukturierung, Plattformwahl oder Umsetzung investieren.", "Für institutionelle Anleger, Vermögenseigentümer, Fondsmanager, Finanzinstitute und professionelle Berater, darunter Anwaltskanzleien und Beratungsunternehmen – sowohl für die Tokenisierung zur Kapitalbeschaffung als auch für operative Anwendungen.", "Unabhängig", "Formelbasierte Methodik", "Fallspezifische Analyse"], "fr": ["Avant de tokeniser, évaluez si la tokenisation crée une valeur ajoutée nette réelle — et à quelles conditions.", "TVAC est un outil d’évaluation indépendant, fondé sur une formule, qui compare les modèles de tokenisation aux alternatives conventionnelles avant tout engagement juridique, choix de plateforme ou mise en œuvre.", "Pour les investisseurs institutionnels, les détenteurs d’actifs, les gestionnaires de fonds, les institutions financières et les professionnels du conseil, notamment les cabinets d’avocats et de conseil, pour les projets de tokenisation à des fins de levée de capitaux ou à des fins opérationnelles.", "Indépendant", "Méthode fondée sur une formule", "Analyse spécifique au cas"], "es": ["Antes de tokenizar, evalúe si la tokenización crea valor añadido neto real y en qué condiciones.", "TVAC es una herramienta de evaluación independiente basada en una fórmula que compara diseños de tokenización con alternativas convencionales antes de invertir en estructuración jurídica, selección de plataforma o implementación.", "Para inversores institucionales, propietarios de activos, gestores de fondos, instituciones financieras y asesores profesionales, incluidos despachos de abogados y consultoras, tanto en proyectos de tokenización para captar capital como en aplicaciones operativas.", "Independiente", "Metodología basada en fórmula", "Análisis específico del caso"], "pt-BR": ["Antes de tokenizar, avalie se a tokenização gera valor agregado líquido real — e em quais condições.", "O TVAC é uma ferramenta independente de avaliação baseada em fórmula que compara modelos de tokenização com alternativas convencionais antes de investir em estruturação jurídica, seleção de plataforma ou implementação.", "Para investidores institucionais, proprietários de ativos, gestores de fundos, instituições financeiras e assessores profissionais, incluindo escritórios de advocacia e empresas de consultoria, em projetos de tokenização para captação de recursos ou para fins operacionais.", "Independente", "Metodologia baseada em fórmula", "Análise específica do caso"], "zh-Hans": ["在代币化之前，评估它能否创造真正的净附加价值，以及需要满足哪些条件。", "TVAC 是独立的、以公式为基础的价值评估工具，在您投入法律架构设计、平台选择或实施之前，将代币化方案与传统替代方案进行比较。", "面向机构投资者、资产所有者、基金管理人、金融机构及专业顾问（包括律师事务所和咨询公司），涵盖融资及运营型代币化场景。", "独立设计", "公式驱动的方法", "针对具体案例的分析"]};
         function buildLocalizedPage(l, lang) {
           const hc = photoHeroCopy[lang] || photoHeroCopy.en;
           const isChinese = lang === "zh-Hans";
@@ -4118,7 +4153,7 @@ html, body { overflow-x: hidden; }
                       <a class="btn" href="#pricing">${html(l.cta_order)}</a>
                       <a class="btn" href="#sample-assessments">${html(sampleReportsCta)}</a>
                     </div>
-                    <p class="small assistedHint">${html(hc[6])}</p>
+                    
                   </div>
                   ${buildLocalizedHeroSnapshot(lang)}
                 </div>
@@ -4398,6 +4433,28 @@ html, body { overflow-x: hidden; }
   })();
 </script>
 
+<script>
+(()=>{
+ const labels={en:['Pause background motion','Resume background motion'],de:['Hintergrundbewegung anhalten','Hintergrundbewegung fortsetzen'],es:['Pausar el movimiento del fondo','Reanudar el movimiento del fondo'],fr:['Suspendre le mouvement de fond','Relancer le mouvement de fond'],'pt-BR':['Pausar movimento do fundo','Retomar movimento do fundo'],'zh-Hans':['暂停背景动画','继续背景动画']};
+ let paused=false;
+ function attach(){
+  const top=document.getElementById('top');
+  if(!top||top.querySelector('.hkPlayback'))return;
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='hkPlayback';
+  function paint(){
+   top.classList.toggle('hkPaused',paused);
+   btn.title=(labels[document.documentElement.lang]||labels.en)[Number(paused)];
+   btn.setAttribute('aria-label',btn.title);
+  }
+  btn.onclick=()=>{paused=!paused;paint()};
+  paint();top.appendChild(btn);
+ }
+ attach();
+ const content=document.getElementById('tvacContent');
+ if(content)new MutationObserver(attach).observe(content,{childList:true});
+})();
+</script>
 </body>
 </html>
 
