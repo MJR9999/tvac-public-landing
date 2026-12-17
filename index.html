@@ -2596,7 +2596,28 @@ html, body { overflow-x: hidden; }
  #top .hkPlayback {display:none}
 }
 </style>
-<style id="noSnapshot">#top .snapshot{display:none!important}</style></head>
+<style id="noSnapshot">#top .snapshot{display:none!important}
+/* Assisted sales page only: calm surface, opaque comparison, clear price hierarchy. */
+#top.aaPage{background:#071d33;min-height:0;display:block;padding:36px 0 58px;isolation:isolate}
+#top.aaPage::before{content:none}
+#top.aaPage::after{content:none;animation:none}
+#top.aaPage .hkPlayback{display:none!important}
+#top.aaPage .aaTableWrap{background:#10283d;border-color:#326477}
+#top.aaPage .aaTable{color:#e8f2f7}
+#top.aaPage .aaTable thead th{background:#17384c;color:#f4f8fc}
+#top.aaPage .aaTable tbody th,#top.aaPage .aaTable tbody td{background:#10283d;border-color:#365066}
+#top.aaPage .aaTable tbody td:nth-child(2){background:#17374a}
+#top.aaPage .aaAmount{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+#top.aaPage .aaAmount strong{font-size:clamp(36px,4vw,48px);line-height:1.05;letter-spacing:-.7px;color:inherit}
+#top.aaPage .aaAmount span{font-size:14px;color:inherit;opacity:.85}
+#top.aaPage .aaOffer{font-size:17px;font-weight:550;margin-bottom:8px}
+[data-theme="light"] #top.aaPage{background:#eef4f7;--text:#173247;--muted:#355467;--muted-2:#466376;--accent:#146779;--border:#a2c6d0}
+[data-theme="light"] #top.aaPage .aaTableWrap{background:#f8fbfc;border-color:#a2c6d0}
+[data-theme="light"] #top.aaPage .aaTable{color:#173247}
+[data-theme="light"] #top.aaPage .aaTable thead th{background:#dcebf1;color:#173247}
+[data-theme="light"] #top.aaPage .aaTable tbody th,[data-theme="light"] #top.aaPage .aaTable tbody td{background:#f8fbfc;border-color:#c5dbe3}
+[data-theme="light"] #top.aaPage .aaTable tbody td:nth-child(2){background:#e5f2f5}
+</style></head>
 
   <body>
     <!-- ---------- NAV ---------- -->
@@ -3925,6 +3946,7 @@ html, body { overflow-x: hidden; }
         const assistedView = new URLSearchParams(location.search).get('view') === 'assisted';
         function renderAssistedPage(lang) {
           const t = assistedPageCopy[lang] || assistedPageCopy.en;
+          const priceCopy = ({"en":["Special introductory offer","Get Assisted Assessment at the same price as Self-Service.","€495","excl. VAT"],"da":["Særligt introduktionstilbud","Få assisteret vurdering til samme pris som selvbetjening.","€495","ekskl. moms"],"de":["Einführungsangebot","Betreute Bewertung zum gleichen Preis wie im Selbstservice.","495 €","zzgl. MwSt."],"fr":["Offre de lancement","L’évaluation accompagnée au même prix que le libre-service.","495 €","HT"],"es":["Oferta de lanzamiento","Evaluación asistida al mismo precio que el autoservicio.","495 €","sin IVA"],"pt-BR":["Oferta de lançamento","Avaliação assistida pelo mesmo preço do autosserviço.","€495","sem IVA"],"zh-Hans":["特别试行优惠","协助评估与自助评估同价。","495 欧元","不含增值税"]})[lang] || ["Special introductory offer","Get Assisted Assessment at the same price as Self-Service.","€495","excl. VAT"];
           const home = location.pathname + '?lang='+encodeURIComponent(lang);
           const link = 'https://buy.stripe.com/bJecN546R4fw5Ri9182ZO0h';
           const rows = [[t[18],t[26],t[27]],[t[19],t[26],t[27]],[t[20],t[28],t[28]],[t[21],t[29],t[30]],[t[22],t[31],t[31]],[t[23],t[32],t[32]]];
@@ -3936,7 +3958,7 @@ html, body { overflow-x: hidden; }
             <div class="aaHero"><div><p class="eyebrow">TVAC · ${esc(t[24])}</p><h1>${esc(t[3])}</h1><p class="lead">${esc(t[4])}</p><a class="aaBack" href="${home}#sample-assessments">${esc(t[37])} →</a></div></div>
             <div class="aaGrid"><div class="cardPlain cardPadLg aaPanel"><h2>${esc(t[11])}</h2>${list(t.slice(12,17),'ol')}</div><div class="cardPlain cardPadLg aaPanel"><h2>${esc(t[39])}</h2><p>${esc(t[40])}</p></div></div>
             <h2 class="aaHeading">${esc(t[17])}</h2><div class="aaTableWrap"><table class="aaTable"><thead><tr><th scope="col"></th><th scope="col">${esc(t[24])}</th><th scope="col">${esc(t[25])}</th></tr></thead><tbody>${rows.filter((r,i)=>i!==1&&i!==2&&i!==5).map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
-            <div class="aaGrid aaBottom"><div class="cardPlain cardPadLg aaPanel"><h2>${esc(t[33])}</h2><p>${esc(t[34])}</p><p class="small">${esc(t[38])}</p><a class="aaBack" href="mailto:support@tvacai.com">support@tvacai.com</a></div><div id="aaOrder" class="cardPlain cardPadLg aaPrice aaPanel"><p class="eyebrow">${esc(t[23])}</p><p class="aaOffer">${esc(t[5])}</p>${checkout}${assistedReady ? `<p class="small">${esc(t[35])}</p><p class="small">${esc(t[42])}</p>` : ''}<p><a class="aaBack" href="${home}#pricing">${esc(t[1])}</a></p><div class="legalLinks"><button class="legalLinkBtn" type="button" data-legal-open="privacy">${esc((TVAC_LOCALES[lang]||{}).privacy||'Privacy Policy')}</button><button class="legalLinkBtn" type="button" data-legal-open="terms">${esc((TVAC_LOCALES[lang]||{}).terms||'Terms of Service')}</button></div></div></div>
+            <div class="aaGrid aaBottom"><div class="cardPlain cardPadLg aaPanel"><h2>${esc(t[33])}</h2><p>${esc(t[34])}</p><p class="small">${esc(t[38])}</p><a class="aaBack" href="mailto:support@tvacai.com">support@tvacai.com</a></div><div id="aaOrder" class="cardPlain cardPadLg aaPrice aaPanel"><p class="eyebrow">${esc(priceCopy[0])}</p><p class="aaOffer">${esc(priceCopy[1])}</p><p class="aaAmount"><strong>${esc(priceCopy[2])}</strong> <span>${esc(priceCopy[3])}</span></p>${checkout}${assistedReady ? `<p class="small">${esc(t[35])}</p><p class="small">${esc(t[42])}</p>` : ''}<p><a class="aaBack" href="${home}#pricing">${esc(t[1])}</a></p><div class="legalLinks"><button class="legalLinkBtn" type="button" data-legal-open="privacy">${esc((TVAC_LOCALES[lang]||{}).privacy||'Privacy Policy')}</button><button class="legalLinkBtn" type="button" data-legal-open="terms">${esc((TVAC_LOCALES[lang]||{}).terms||'Terms of Service')}</button></div></div></div>
             </div></section>`;
           if(footer) content.appendChild(footer);
           bindLocalizedLegalLinks();
